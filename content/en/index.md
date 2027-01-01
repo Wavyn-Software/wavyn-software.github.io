@@ -30,6 +30,10 @@ With your **YouTube** account, the apps:
 
 [Privacy policy](/privacy/ "button shield-check")
 
+## {code} How it is made
+
+The initial code of Wavyn was written by hand. Since then, it has been refactored, improved and optimized using AI.
+
 ## {heart} Free and open source
 
 There are no paid features and no ads. The code of the apps is on GitHub, under the GPL-3.0 licence, and that is

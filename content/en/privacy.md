@@ -21,7 +21,7 @@ The permission they ask for is to manage your YouTube account (`youtube.force-ss
 | Data | What for | Where it is kept |
 | --- | --- | --- |
 | Name, picture and ID of your channel | To show which account is connected | On your PC |
-| Your live stream: its title and its chat ID | To find the chat and change the title | Read when needed |
+| Your live stream: its title, its chat ID and its number of viewers | To find the chat, change the title and show how many are watching | Read when needed |
 | Live chat: messages and the names, pictures and roles of who writes | To show the chat and delete messages | On your PC |
 | The access keys Google gives for your account | To make those requests | On your PC |
 
@@ -40,6 +40,8 @@ Disconnect the account in the app: it deletes the keys from your PC and gives th
 ## {message-square} Twitch, Kick and StreamElements
 
 Their data works in the same way: the access keys, the chat, the activity and the settings are kept on your PC, and the keys of Twitch and Kick go through the Wavyn server to sign in and to be renewed.
+
+On Twitch, the apps also read who is in the chat, to show you the list of viewers. It is read when you open it and it isn't kept.
 
 ## {server} What the Wavyn server keeps
 

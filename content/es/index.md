@@ -30,6 +30,10 @@ Con tu cuenta de **YouTube**, las aplicaciones:
 
 [Política de privacidad](/es/privacy/ "button shield-check")
 
+## {code} Cómo está hecho
+
+El código inicial de Wavyn se escribió a mano. Después se ha refactorizado, mejorado y optimizado usando IA.
+
 ## {heart} Gratis y de código abierto
 
 No hay funciones de pago ni publicidad. El código de las aplicaciones está en GitHub, con licencia GPL-3.0, y ahí

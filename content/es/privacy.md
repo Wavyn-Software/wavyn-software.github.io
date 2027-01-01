@@ -21,7 +21,7 @@ El permiso que piden es el de gestionar tu cuenta de YouTube (`youtube.force-ssl
 | Datos | Para qué | Dónde se guardan |
 | --- | --- | --- |
 | Nombre, imagen e ID de tu canal | Mostrar qué cuenta está conectada | En tu PC |
-| Tu directo: su título y el ID de su chat | Encontrar el chat y cambiar el título | Se leen cuando hacen falta |
+| Tu directo: su título, el ID de su chat y cuántos espectadores tiene | Encontrar el chat, cambiar el título y mostrar cuántos te ven | Se leen cuando hacen falta |
 | Chat en directo: los mensajes y el nombre, la imagen y el papel de quien escribe | Mostrar el chat y borrar mensajes | En tu PC |
 | Las claves de acceso que da Google para tu cuenta | Hacer esas peticiones | En tu PC |
 
@@ -40,6 +40,8 @@ Desconecta la cuenta en la aplicación: borra las claves de tu PC y retira el pe
 ## {message-square} Twitch, Kick y StreamElements
 
 Sus datos funcionan igual: las claves de acceso, el chat, la actividad y los ajustes se guardan en tu PC, y las claves de Twitch y Kick pasan por el servidor de Wavyn al iniciar sesión y al renovarse.
+
+En Twitch, las aplicaciones leen también quién está en el chat, para mostrarte la lista de espectadores. Se lee al abrirla y no se guarda.
 
 ## {server} Qué guarda el servidor de Wavyn
 
