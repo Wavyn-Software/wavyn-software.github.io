@@ -134,6 +134,8 @@ function render(language, page) {
     const { title, description, body } = readPage(language, page);
     const html = marked
         .parse(body)
+        // El icono de una aplicación, a la izquierda de su nombre
+        .replace(/(<img class="app-icon"[^>]*>)\s*(<h1>.*?<\/h1>)/, '<div class="title">$1$2</div>')
         // Las tablas anchas se desplazan dentro de su hueco, y cada apartado tiene su enlace
         .replaceAll("<table>", '<div class="table"><table>')
         .replaceAll("</table>", "</table></div>")
