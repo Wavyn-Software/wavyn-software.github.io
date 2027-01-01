@@ -52,7 +52,7 @@ On Twitch, the apps also read who is in the chat, to show you the list of viewer
 | The ID of the Kick channels whose chat is open | To receive their chat, which Kick sends to the server | While the chat is open |
 | The profile of old versions of Wavyn - Moderation: accounts, channels and groups | To move it to your PC when you update | Until you ask for it to be deleted |
 
-The streamer can stop sharing the history in the settings of Wavyn - APP. The messages and events of Kick go through the server on their way to your app, and aren't stored.
+The streamer can stop sharing the history in the settings of Wavyn - APP. The messages and events of Kick, and the ones a moderator sends with `/say`, go through the server on their way to your app, and aren't stored.
 
 ## {bug} Errors
 
@@ -63,7 +63,7 @@ If an app fails, it sends the error to [Sentry](https://sentry.io/privacy/), whi
 The apps connect from your PC to the services they need, which receive your IP address and what each request requires:
 
 - **Twitch, Kick, YouTube and StreamElements**: the accounts you connect.
-- **A TikTok voice service**: the text of the alerts, only if you turn on text to speech.
+- **A TikTok voice service**: the text of the alerts and the messages read on the stream with `!tts` or `/say`, only if you use text to speech.
 - **IVR and CPW Emotes**: badges and public data of Twitch and Kick users.
 - **APKMirror, uBlock Origin Lite and LineageOS downloads**: only in Wavyn - Droid.
 
