@@ -95,13 +95,7 @@ ${options}
 /** Un enlace con el título «button icono» o «button-primary icono» es un botón. `download:<app>` lleva a su instalador. */
 function button(language, href, style, name, text) {
     const app = /^download:(.+)$/.exec(href)?.[1];
-    let target = href;
-
-    if (app && downloads) target = `${downloads}/${app}/download`;
-    else if (app) {
-        const repository = `https://github.com/Wavyn-Software/${{ "wavyn-app": "Wavyn-APP", "wavyn-moderation": "Wavyn-Moderation", "wavyn-droid": "Wavyn-Droid" }[app]}`;
-        target = language === "es" ? `${repository}/blob/main/docs/readme/README.es.md` : `${repository}#readme`;
-    }
+    const target = app ? `${downloads}/${app}/download` : href;
 
     return `<a class="${style === "button" ? "button" : `button ${style}`}" href="${target}">${icon(name)}${text}</a>`;
 }

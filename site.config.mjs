@@ -1,11 +1,8 @@
 // El correo es público y Google lo exige en la política de privacidad: sin él, no se publica (build.mjs).
 export const contactEmail = "wavyn@xtomanuel.dev";
 
-/**
- * De dónde se descargan los instaladores: `<downloads>/<app>/download`. Vacío, el botón lleva a la página de la aplicación en
- * GitHub. La dirección del servidor (server-backend) no se publica: aquí solo va una hecha para el público.
- */
-export const downloads = "";
+/** De dónde se descargan los instaladores: `<downloads>/<app>/download`. */
+export const downloads = "https://bcknd.xtomanuel.dev";
 
 export const url = "https://wavyn-software.github.io";
 
