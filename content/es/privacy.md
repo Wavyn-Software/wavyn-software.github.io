@@ -52,7 +52,7 @@ En Twitch, las aplicaciones leen también quién está en el chat, para mostrart
 | El ID de los canales de Kick con el chat abierto | Recibir su chat, que Kick envía al servidor | Mientras el chat está abierto |
 | El perfil de versiones antiguas de Wavyn - Moderation: cuentas, canales y grupos | Pasarlo a tu PC al actualizar | Hasta que pidas que se borre |
 
-Quien emite puede dejar de compartir el historial en los ajustes de Wavyn - APP. Los mensajes y eventos de Kick, y los que un moderador envía con `/say`, pasan por el servidor de camino a tu aplicación, y no se guardan.
+Quien emite puede dejar de compartir el historial en los ajustes de Wavyn - APP. Los mensajes y eventos de Kick, y los que un moderador envía con `/say`, pasan por el servidor de camino a tu aplicación, y no se guardan. Los comandos que se usan desde Wavyn - Moderation (`/title`, `/ban`...) y quién tiene abierto el canal en ella también pasan por el servidor, para que el dueño del canal los vea en Wavyn - APP: se tienen en memoria unos minutos y no se guardan.
 
 ## {bug} Los errores
 

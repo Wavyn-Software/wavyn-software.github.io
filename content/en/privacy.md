@@ -52,7 +52,7 @@ On Twitch, the apps also read who is in the chat, to show you the list of viewer
 | The ID of the Kick channels whose chat is open | To receive their chat, which Kick sends to the server | While the chat is open |
 | The profile of old versions of Wavyn - Moderation: accounts, channels and groups | To move it to your PC when you update | Until you ask for it to be deleted |
 
-The streamer can stop sharing the history in the settings of Wavyn - APP. The messages and events of Kick, and the ones a moderator sends with `/say`, go through the server on their way to your app, and aren't stored.
+The streamer can stop sharing the history in the settings of Wavyn - APP. The messages and events of Kick, and the ones a moderator sends with `/say`, go through the server on their way to your app, and aren't stored. The commands used from Wavyn - Moderation (`/title`, `/ban`...) and who has the channel open in it also go through the server, so the channel owner sees them in Wavyn - APP: they are held in memory for a few minutes and aren't stored.
 
 ## {bug} Errors
 
