@@ -1,6 +1,7 @@
 // Pasa content/<idioma>/*.md a dist/: el inglés en la raíz y el español en /es/. Con --serve, además, lo sirve en
 // http://localhost:4173; con --publish (GitHub Actions), no deja publicarlo sin el correo de contacto.
 
+import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -35,7 +36,8 @@ const TEXTS = {
     }
 };
 
-const NAV_ICONS = { app: "radio", moderation: "shield-check", droid: "bot", privacy: "lock" };
+/** El icono de cada aplicación en el menú; lo demás lleva uno de icons.mjs. */
+const APP_ICONS = { app: "Wavyn-APP", moderation: "Wavyn-Moderation", droid: "Wavyn-Droid" };
 
 /** El nombre de cada idioma y su bandera, las mismas que en las aplicaciones: Windows no tiene los emojis de las banderas. */
 const LANGUAGES = {
@@ -57,6 +59,14 @@ if (process.argv.includes("--publish") && !contactEmail) {
 const address = (language, page) => `${language === "es" ? "/es" : ""}/${page === "index" ? "" : `${page}/`}`;
 
 const escape = text => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+
+/** Con la huella del archivo: al cambiarlo, el navegador no sigue usando el que tenía guardado con la página nueva. */
+const versioned = file =>
+    `/${file}?v=${crypto
+        .createHash("sha256")
+        .update(fs.readFileSync(`public/${file}`))
+        .digest("hex")
+        .slice(0, 10)}`;
 
 /** Un icono de icons.mjs: `nombre`, o `@nombre` si es un logo. */
 function icon(name, size = 18) {
@@ -150,7 +160,7 @@ function render(language, page) {
     const nav = Object.entries(t.nav)
         .map(
             ([key, label]) =>
-                `<a class="nav-${key}" href="${address(language, key)}"${key === page ? ' aria-current="page"' : ""}>${icon(NAV_ICONS[key], 17)}<span>${label}</span></a>`
+                `<a class="nav-${key}" href="${address(language, key)}"${key === page ? ' aria-current="page"' : ""}>${APP_ICONS[key] ? `<img src="/${APP_ICONS[key]}.svg" width="22" height="22" alt="">` : icon("lock", 18)}<span>${label}</span></a>`
         )
         .join("\n");
 
@@ -170,8 +180,8 @@ function render(language, page) {
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="${url}/social.png">
 <link rel="icon" href="/Wavyn-Software.svg">
-<link rel="stylesheet" href="/style.css">
-<script src="/script.js" defer></script>
+<link rel="stylesheet" href="${versioned("style.css")}">
+<script src="${versioned("script.js")}" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">${t.skip}</a>
@@ -229,7 +239,7 @@ fs.writeFileSync(
 
 // Enlaces internos que no llevan a ninguna parte
 for (const file of fs.globSync("dist/**/*.html")) {
-    for (const [, target] of fs.readFileSync(file, "utf8").matchAll(/(?:href|src)="(\/[^"#]*)/g)) {
+    for (const [, target] of fs.readFileSync(file, "utf8").matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
         const found = path.join("dist", target.endsWith("/") ? `${target}index.html` : target);
         if (!fs.existsSync(found)) {
             console.error(`${file}: ${target} no existe.`);

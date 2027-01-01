@@ -118,6 +118,11 @@ nav a {
   --accent: 52, 214, 160;
 }
 
+nav img {
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
 nav a:hover {
   background: rgba(255, 255, 255, 0.055);
   color: var(--text);
