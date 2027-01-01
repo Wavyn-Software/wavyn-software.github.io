@@ -590,7 +590,7 @@ footer p {
 }
 
 .footer-links a:hover {
-  color: var(--text);
+  color: var(--link);
 }
 
 /* En el móvil, las secciones ocupan su propia fila y la barra no se queda fija: taparía demasiado */
