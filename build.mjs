@@ -8,7 +8,7 @@ import path from "node:path";
 import { marked } from "marked";
 
 import { LINES, LOGOS } from "./icons.mjs";
-import { contactEmail, downloads, legalDate, pages, url } from "./site.config.mjs";
+import { contactEmail, downloads, googleVerification, legalDate, pages, url } from "./site.config.mjs";
 
 const TEXTS = {
     en: {
@@ -164,6 +164,7 @@ function render(language, page) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
+<meta name="google-site-verification" content="${googleVerification}">
 <meta name="theme-color" content="#080d16">
 <link rel="canonical" href="${url}${address(language, page)}">
 <link rel="alternate" hreflang="en" href="${url}${address("en", page)}">

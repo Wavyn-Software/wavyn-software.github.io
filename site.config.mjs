@@ -1,6 +1,9 @@
 // El correo es público y Google lo exige en la política de privacidad: sin él, no se publica (build.mjs).
 export const contactEmail = "wavyn@xtomanuel.dev";
 
+/** Demuestra a Google que la web es nuestra (Search Console): si se quita, se pierde la verificación del login de YouTube. */
+export const googleVerification = "u5jl0BYrt1cdZUaG1YPK93hDo9_4MafzXJli3L1jAd0";
+
 /** De dónde se descargan los instaladores: `<downloads>/<app>/download`. */
 export const downloads = "https://bcknd.xtomanuel.dev";
 
