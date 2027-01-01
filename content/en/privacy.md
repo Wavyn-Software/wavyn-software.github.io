@@ -4,15 +4,15 @@ description: What data the Wavyn apps use, where it is kept, who it is shared wi
 ---
 # Privacy policy
 
-In force since {{date}}. It covers Wavyn - APP, Wavyn - Moderation, Wavyn - Droid, the Wavyn server (`bcknd.xtomanuel.dev`) and this website.
+In force since {{date}}. It covers Wavyn - APP, Wavyn - Moderation, Wavyn - Droid, the Wavyn server and this website.
 
-**In short:** your accounts, settings and history stay on your PC. The Wavyn server only takes part in what can't be done from your PC, and keeps a small part of it. There are no ads, no analytics of what you do, and your data isn't sold.
+> {shield-check} **In short:** your accounts, settings and history stay on your PC. The Wavyn server only takes part in what can't be done from your PC, and keeps a small part of it. There are no ads, no analytics of what you do, and your data isn't sold.
 
-## Who is responsible
+## {user} Who is responsible
 
 XtoManuel, who runs Wavyn Software, the open-source project at [github.com/Wavyn-Software](https://github.com/Wavyn-Software). For any question about your data, or to ask for it to be deleted, write to {{contact}}.
 
-## YouTube data
+## {@youtube} YouTube data
 
 Wavyn - APP and Wavyn - Moderation use **YouTube API Services**. By connecting your YouTube account you also accept the [YouTube Terms of Service](https://www.youtube.com/t/terms), and Google handles your data under the [Google Privacy Policy](https://policies.google.com/privacy).
 
@@ -33,13 +33,15 @@ Wavyn's use and transfer of information received from Google APIs adheres to the
 
 ### Disconnecting YouTube
 
-Disconnect the account in the app: it deletes the keys from your PC and gives the permission back to Google. As the Wavyn apps share that permission, the others will also ask you to sign in again. You can also remove it from [your Google Account](https://security.google.com/settings/security/permissions).
+Disconnect the account in the app: it deletes the keys from your PC and gives the permission back to Google. As the Wavyn apps share that permission, the others will also ask you to sign in again. You can also remove it from your Google Account.
 
-## Twitch, Kick and StreamElements
+[Permissions of your Google Account](https://security.google.com/settings/security/permissions "button external-link")
+
+## {message-square} Twitch, Kick and StreamElements
 
 Their data works in the same way: the access keys, the chat, the activity and the settings are kept on your PC, and the keys of Twitch and Kick go through the Wavyn server to sign in and to be renewed.
 
-## What the Wavyn server keeps
+## {server} What the Wavyn server keeps
 
 | Data | What for | How long |
 | --- | --- | --- |
@@ -50,11 +52,11 @@ Their data works in the same way: the access keys, the chat, the activity and th
 
 The streamer can stop sharing the history in the settings of Wavyn - APP. The messages and events of Kick go through the server on their way to your app, and aren't stored.
 
-## Errors
+## {bug} Errors
 
 If an app fails, it sends the error to [Sentry](https://sentry.io/privacy/), which stores it in the European Union. It includes the version of the app, the one of Windows and the data that caused it, which may contain the name and the message of a viewer. You can turn it off when you install the app or in its settings.
 
-## Other services
+## {plug-zap} Other services
 
 The apps connect from your PC to the services they need, which receive your IP address and what each request requires:
 
@@ -65,13 +67,13 @@ The apps connect from your PC to the services they need, which receive your IP a
 
 The Wavyn server is behind [Cloudflare](https://www.cloudflare.com/privacypolicy/), which handles the IP address of each connection to protect it. This website is on [GitHub Pages](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement), which also receives your IP address. It has no cookies and no analytics.
 
-## Deleting your data and your rights
+## {trash-2} Deleting your data and your rights
 
 - **On your PC**: uninstalling an app keeps its data, in case you install it again. To delete it, remove its folders: `Wavyn-APP` and `Wavyn - APP`, `Wavyn-Moderation` and `Wavyn - Moderation`, or `Wavyn-Droid` and `Wavyn - Droid`, in `%APPDATA%` and `%LOCALAPPDATA%`.
 - **On the server**: write to {{contact}} and say which account it is. It will be deleted within 7 days of checking that it is yours.
 
 You can also ask for a copy of your data, correct it, or object to its use. If you live in the European Union and think it isn't handled properly, you can complain to the data protection authority of your country.
 
-## Changes
+## {history} Changes
 
 If this policy changes, the new version is published on this page with its date. Its [history](https://github.com/Wavyn-Software/wavyn-software.github.io/commits/main/content/en/privacy.md) is public.

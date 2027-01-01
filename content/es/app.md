@@ -8,17 +8,17 @@ description: Cómo instalar Wavyn - APP, conectar tus cuentas y añadir sus over
 
 Overlays, alertas y un solo chat para tus directos de Twitch, Kick y YouTube. La aplicación se queda en la bandeja de Windows y sirve los overlays desde tu propio PC.
 
-<a class="button" href="https://bcknd.xtomanuel.dev/wavyn-app/download">Descargar para Windows</a> [Código](https://github.com/Wavyn-Software/Wavyn-APP)
+[Descargar para Windows](download:wavyn-app "button-primary download") [Código](https://github.com/Wavyn-Software/Wavyn-APP "button @github") [Informar de un problema](https://github.com/Wavyn-Software/Wavyn-APP/issues "button bug")
 
-## Empezar
+## {rocket} Empezar
 
 1. Descarga el instalador y ábrelo. Windows puede mostrar un aviso, porque los instaladores todavía no van firmados.
 2. En el **Dashboard**, conecta tus cuentas. Las alertas y el chat llegan a través de StreamElements.
 3. En OBS, añade una fuente de **navegador** con la dirección del overlay que quieras.
 
-Wavyn tiene que estar abierto para que funcionen los overlays. Lo que cambias en la aplicación se ve al momento en OBS.
+> {info} Wavyn tiene que estar abierto para que funcionen los overlays. Lo que cambias en la aplicación se ve al momento en OBS.
 
-## Overlays
+## {layers} Overlays
 
 | Overlay | Dirección |
 | --- | --- |
@@ -32,15 +32,17 @@ Wavyn tiene que estar abierto para que funcionen los overlays. Lo que cambias en
 | Temporizadores | `http://localhost:5180/timers` |
 | Redes sociales | `http://localhost:5180/social-media` |
 | Evento | `http://localhost:5180/event` |
-| Pantallas | `http://localhost:5180/starting-soon`, `/be-right-back` y `/ending` |
+| Pantalla de inicio | `http://localhost:5180/starting-soon` |
+| Pantalla de pausa | `http://localhost:5180/be-right-back` |
+| Pantalla final | `http://localhost:5180/ending` |
 
-Las encuestas y las predicciones son solo de Twitch.
+> {@twitch} Las encuestas y las predicciones son solo de Twitch.
 
-## Paneles dentro de OBS
+## {panels-top-left} Paneles dentro de OBS
 
 Añade un **panel de navegador personalizado** con `http://localhost:5180/panel/` y el nombre de la sección. Por ejemplo, el chat de las tres plataformas está en `http://localhost:5180/panel/multi-chat`.
 
-## El formato de los temporizadores
+## {timer} El formato de los temporizadores
 
 Cada temporizador se escribe con un formato. Cada variable se cambia por su parte del tiempo:
 
@@ -54,6 +56,8 @@ Cada temporizador se escribe con un formato. Cada variable se cambia por su part
 
 Lo que pongas entre `[ ]` solo sale si hace falta: `[{d}d ]{hh}:{min}:{seg}` oculta los días cuando no queda ninguno.
 
-## Tus ajustes
+## {settings} Tus ajustes
 
-Los ajustes, el historial y las cuentas se guardan en tu PC, en `%APPDATA%\Wavyn-APP`. Lo que envía la aplicación está en la [política de privacidad](/es/privacy/).
+Los ajustes, el historial y las cuentas se guardan en tu PC, en `%APPDATA%\Wavyn-APP`. La política de privacidad dice qué envía la aplicación.
+
+[Política de privacidad](/es/privacy/ "button shield-check")
