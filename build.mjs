@@ -35,7 +35,7 @@ const TEXTS = {
     }
 };
 
-const NAV_ICONS = { app: "APP", moderation: "Moderation", droid: "Droid" };
+const NAV_ICONS = { app: "radio", moderation: "shield-check", droid: "bot", privacy: "lock" };
 
 /** El nombre de cada idioma y su bandera, las mismas que en las aplicaciones: Windows no tiene los emojis de las banderas. */
 const LANGUAGES = {
@@ -148,13 +148,10 @@ function render(language, page) {
                 `<span class="copyable"><code>${text}</code><button type="button" class="copy" data-copy="${text}" data-copied="${t.copied}" aria-label="${t.copy}: ${text}" title="${t.copy}" hidden>${icon("copy", 15)}${icon("check", 15)}</button></span>`
         );
     const nav = Object.entries(t.nav)
-        .map(([key, label]) => {
-            const image = NAV_ICONS[key]
-                ? `<img src="/Wavyn-${NAV_ICONS[key]}.svg" width="18" height="18" alt="">`
-                : icon("shield-check", 17);
-
-            return `<a href="${address(language, key)}"${key === page ? ' aria-current="page"' : ""}>${image}${label}</a>`;
-        })
+        .map(
+            ([key, label]) =>
+                `<a class="nav-${key}" href="${address(language, key)}"${key === page ? ' aria-current="page"' : ""}>${icon(NAV_ICONS[key], 17)}<span>${label}</span></a>`
+        )
         .join("\n");
 
     return `<!DOCTYPE html>
@@ -179,11 +176,13 @@ function render(language, page) {
 <body>
 <a class="skip" href="#content">${t.skip}</a>
 <header>
-<a class="brand" href="${address(language, "index")}"><img src="/Wavyn-Software.svg" width="28" height="28" alt="">Wavyn Software</a>
-<nav>
+<div class="bar">
+<a class="brand" href="${address(language, "index")}"><img src="/Wavyn-Software.svg" width="32" height="32" alt=""><span>Wavyn <small>Software</small></span></a>
+<nav aria-label="Wavyn">
 ${nav}
 </nav>
 ${languageSelect(language, page)}
+</div>
 </header>
 <main id="content" class="page-${page}">
 ${html}
