@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="180" y1="220" x2="844" y2="804">
+      <stop offset="0" stop-color="#2fd4ff"/><stop offset=".5" stop-color="#a04bff"/><stop offset="1" stop-color="#ff2fb9"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".5" cy=".5" r=".72">
+      <stop offset=".5" stop-color="#0a0720"/><stop offset="1" stop-color="#a04bff"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="30"/></filter>
+    <clipPath id="tile"><rect width="1024" height="1024" rx="232"/></clipPath>
+    <g id="symbol"><g fill="none" stroke="url(#ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="82"><path d="M374.2 358.9A206 206 0 0 0 374.2 665.1"/><path d="M649.8 358.9A206 206 0 0 1 649.8 665.1"/><path d="M280.5 254.9A346 346 0 0 0 280.5 769.1"/><path d="M743.5 254.9A346 346 0 0 1 743.5 769.1"/></g><circle cx="512" cy="512" r="96" fill="url(#ink)"/></g>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="#0a0720"/>
+    <rect width="1024" height="1024" fill="url(#light)" opacity=".5"/>
+    <use href="#symbol" filter="url(#glow)" opacity=".45"/>
+    <use href="#symbol"/>
+  </g>
+</svg>

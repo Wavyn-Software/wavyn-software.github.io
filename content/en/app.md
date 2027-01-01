@@ -1,0 +1,59 @@
+---
+title: Wavyn - APP: overlays, alerts and chat for OBS
+description: How to install Wavyn - APP, connect your accounts and add its overlays and docks to OBS Studio.
+---
+<img class="app-icon" src="/Wavyn-APP.svg" width="72" height="72" alt="">
+
+# Wavyn - APP
+
+Overlays, alerts and a single chat for your Twitch, Kick and YouTube streams. The app stays in the Windows tray and serves the overlays from your own PC.
+
+<a class="button" href="https://bcknd.xtomanuel.dev/wavyn-app/download">Download for Windows</a> [Source code](https://github.com/Wavyn-Software/Wavyn-APP)
+
+## Get started
+
+1. Download the installer and open it. Windows may show a warning, because the installers aren't signed yet.
+2. In the **Dashboard**, connect your accounts. Alerts and chat arrive through StreamElements.
+3. In OBS, add a **browser** source with the address of the overlay you want.
+
+Wavyn has to be open for the overlays to work. What you change in the app shows in OBS right away.
+
+## Overlays
+
+| Overlay | Address |
+| --- | --- |
+| Alerts | `http://localhost:5180/alerts` |
+| Chat | `http://localhost:5180/chat` |
+| Vertical chat | `http://localhost:5180/vertical-chat` |
+| One-line chat | `http://localhost:5180/lineal-chat` |
+| WhatsApp-style chat | `http://localhost:5180/wa-chat` |
+| Polls | `http://localhost:5180/polls` |
+| Predictions | `http://localhost:5180/predictions` |
+| Timers | `http://localhost:5180/timers` |
+| Social media | `http://localhost:5180/social-media` |
+| Event | `http://localhost:5180/event` |
+| Screens | `http://localhost:5180/starting-soon`, `/be-right-back` and `/ending` |
+
+Polls and predictions are only available on Twitch.
+
+## Panels inside OBS
+
+Add a **custom browser dock** with `http://localhost:5180/panel/` and the name of the section. For example, the chat of the three platforms is at `http://localhost:5180/panel/multi-chat`.
+
+## Timer formats
+
+Each timer is written with a format. A variable is replaced with its part of the time:
+
+| Variable | What it shows |
+| --- | --- |
+| `{d}` | Days |
+| `{hh}` or `{h}` | Hours, with two digits or as they are |
+| `{min}` or `{m}` | Minutes |
+| `{seg}` or `{s}` | Seconds |
+| `{dec}` and `{mil}` | Tenths and thousandths |
+
+Anything between `[ ]` only shows when it's needed: `[{d}d ]{hh}:{min}:{seg}` hides the days when there are none left.
+
+## Your settings
+
+Settings, history and accounts are kept on your PC, in `%APPDATA%\Wavyn-APP`. What the app sends is in the [privacy policy](/privacy/).

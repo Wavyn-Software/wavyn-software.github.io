@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="180" y1="220" x2="844" y2="804">
+      <stop offset="0" stop-color="#ffb13d"/><stop offset=".5" stop-color="#ff4d7a"/><stop offset="1" stop-color="#c13bff"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".5" cy=".5" r=".72">
+      <stop offset=".5" stop-color="#0a0720"/><stop offset="1" stop-color="#ff4d7a"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="30"/></filter>
+    <clipPath id="tile"><rect width="1024" height="1024" rx="232"/></clipPath>
+    <g id="symbol"><path fill="url(#ink)" stroke="url(#ink)" stroke-width="44" stroke-linejoin="round" d="M512 206L776 300V508C776 664 664 772 512 830C360 772 248 664 248 508V300Z"/><path fill="none" stroke="#0a0720" stroke-width="82" stroke-linecap="round" stroke-linejoin="round" d="M390 520L480 610L640 430"/></g>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="#0a0720"/>
+    <rect width="1024" height="1024" fill="url(#light)" opacity=".5"/>
+    <use href="#symbol" filter="url(#glow)" opacity=".45"/>
+    <use href="#symbol"/>
+  </g>
+</svg>

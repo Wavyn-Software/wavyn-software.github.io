@@ -1,0 +1,13 @@
+{
+    "name": "wavyn-software.github.io",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node build.mjs",
+        "dev": "node build.mjs --serve"
+    },
+    "packageManager": "pnpm@12.31.0",
+    "dependencies": {
+        "marked": "^18.4.5"
+    }
+}
