@@ -42,6 +42,20 @@ Overlays, alerts and a single chat for your Twitch, Kick and YouTube streams. Th
 
 Add a **custom browser dock** with `http://localhost:5180/panel/` and the name of the section. For example, the chat of the three platforms is at `http://localhost:5180/panel/multi-chat`.
 
+## {plug-zap} Stream Deck and other programs
+
+Pause the alerts, control the timers or show an overlay with a button that also shows how each one is.
+
+| Program | Plugin |
+| --- | --- |
+| [Elgato Stream Deck](https://www.elgato.com/downloads) | [Download](https://github.com/Wavyn-Software/Wavyn-Stream-Deck/releases/latest/download/Wavyn-APP.streamDeckPlugin) |
+| [MiraBox Stream Dock](https://mirabox.net/pages/download) | [Download](https://github.com/Wavyn-Software/Wavyn-Stream-Deck/releases/latest/download/Wavyn-APP.sdPlugin) |
+| [Macro Deck 3](https://macro-deck.app/) | [Download](https://github.com/Wavyn-Software/Wavyn-Macro-Deck/releases/latest/download/Wavyn-APP.macroDeckPlugin) |
+
+The **Stream Deck and other programs** page of the app also has the address of everything you can control, for any program that makes HTTP requests.
+
+[Stream Deck](https://github.com/Wavyn-Software/Wavyn-Stream-Deck "button @github") [Macro Deck](https://github.com/Wavyn-Software/Wavyn-Macro-Deck "button @github")
+
 ## {timer} Timer formats
 
 Each timer is written with a format. A variable is replaced with its part of the time:
