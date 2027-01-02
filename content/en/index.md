@@ -9,9 +9,9 @@ Overlays, chat, alerts and moderation for Twitch, Kick and YouTube. They run on 
 [Code on GitHub](https://github.com/Wavyn-Software "button-primary @github") [Why it asks for your accounts](#why-it-asks-for-your-accounts "button key-round")
 
 <div class="apps">
-<a href="/app/"><img src="/Wavyn-APP.svg" width="52" height="52" alt=""><strong>Wavyn - APP</strong><span>For the streamer: overlays, alerts, timers and the three chats in one place.</span></a>
-<a href="/moderation/"><img src="/Wavyn-Moderation.svg" width="52" height="52" alt=""><strong>Wavyn - Moderation</strong><span>For the moderators: the video, the chat and the history of a channel in one window.</span></a>
-<a href="/droid/"><img src="/Wavyn-Droid.svg" width="52" height="52" alt=""><strong>Wavyn - Droid</strong><span>Android apps on your PC, as a video source for OBS.</span></a>
+<a href="/en/app/"><img src="/Wavyn-APP.svg" width="52" height="52" alt=""><strong>Wavyn - APP</strong><span>For the streamer: overlays, alerts, timers and the three chats in one place.</span></a>
+<a href="/en/moderation/"><img src="/Wavyn-Moderation.svg" width="52" height="52" alt=""><strong>Wavyn - Moderation</strong><span>For the moderators: the video, the chat and the history of a channel in one window.</span></a>
+<a href="/en/droid/"><img src="/Wavyn-Droid.svg" width="52" height="52" alt=""><strong>Wavyn - Droid</strong><span>Android apps on your PC, as a video source for OBS.</span></a>
 </div>
 
 ## {key-round} Why it asks for your accounts
@@ -28,7 +28,7 @@ With your **YouTube** account, the apps:
 
 > {info} They don't upload, edit or delete videos. The privacy policy explains what happens to your data.
 
-[Privacy policy](/privacy/ "button shield-check")
+[Privacy policy](/en/privacy/ "button shield-check")
 
 ## {code} How it is made
 

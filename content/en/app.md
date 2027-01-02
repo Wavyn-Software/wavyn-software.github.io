@@ -74,4 +74,4 @@ Anything between `[ ]` only shows when it's needed: `[{d}d ]{hh}:{min}:{seg}` hi
 
 Settings, history and accounts are kept on your PC, in `%APPDATA%\Wavyn-APP`. The privacy policy says what the app sends.
 
-[Privacy policy](/privacy/ "button shield-check")
+[Privacy policy](/en/privacy/ "button shield-check")

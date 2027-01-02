@@ -34,4 +34,4 @@ It is offered free of charge and can change, have limits or stop. Some features,
 
 The privacy policy says which data is used. For anything else, write to {{contact}}.
 
-[Privacy policy](/privacy/ "button shield-check") [Send an e-mail]({{mail}} "button mail")
+[Privacy policy](/en/privacy/ "button shield-check") [Send an e-mail]({{mail}} "button mail")

@@ -39,4 +39,4 @@ Moderate the channels of other streamers from a single window: the video, the ch
 
 Your profile, channels, settings and accounts are kept on your PC, in `%APPDATA%\Wavyn-Moderation`. The shared history is on the Wavyn server; the privacy policy explains it.
 
-[Privacy policy](/privacy/ "button shield-check")
+[Privacy policy](/en/privacy/ "button shield-check")

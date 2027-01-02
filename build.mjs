@@ -1,5 +1,5 @@
-// Pasa content/<idioma>/*.md a dist/: el inglés en la raíz y el español en /es/. Con --serve, además, lo sirve en
-// http://localhost:4173; con --publish (GitHub Actions), no deja publicarlo sin el correo de contacto.
+// Pasa content/<idioma>/*.md a dist/<idioma>/. Las direcciones sin idioma llevan al del navegador. Con --serve, además, lo
+// sirve en http://localhost:4173; con --publish (GitHub Actions), no deja publicarlo sin el correo de contacto.
 
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -56,7 +56,30 @@ if (process.argv.includes("--publish") && !contactEmail) {
     process.exit(1);
 }
 
-const address = (language, page) => `${language === "es" ? "/es" : ""}/${page === "index" ? "" : `${page}/`}`;
+/** El de quien no tenga ninguno de los otros. */
+const DEFAULT_LANGUAGE = "en";
+
+/** Sin idioma, la dirección que lleva al del navegador. */
+const address = (language, page) => `/${language ? `${language}/` : ""}${page === "index" ? "" : `${page}/`}`;
+
+/**
+ * En las direcciones sin idioma: pasa a la misma página en el primero del navegador que tengamos. Debajo sigue estando la
+ * página entera, en inglés, para quien la lea sin JavaScript (Google, al verificar la web y la política de privacidad).
+ */
+function redirect(page) {
+    const target = address(DEFAULT_LANGUAGE, page);
+
+    return `<script>
+(() => {
+    const ours = ${JSON.stringify(Object.keys(LANGUAGES))};
+    const wanted = (navigator.languages || [navigator.language]).map(language => String(language).slice(0, 2).toLowerCase());
+    const language = wanted.find(language => ours.includes(language)) || "${DEFAULT_LANGUAGE}";
+    location.replace("/" + language + "${address("", page)}" + location.search + location.hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=${target}"></noscript>
+`;
+}
 
 const escape = text => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 
@@ -129,7 +152,7 @@ function readPage(language, page) {
     };
 }
 
-function render(language, page) {
+function render(language, page, head = "") {
     const t = TEXTS[language];
     const { title, description, body } = readPage(language, page);
     const html = marked
@@ -170,7 +193,7 @@ function render(language, page) {
 <html lang="${language}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+${head}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
 <meta name="google-site-verification" content="${googleVerification}">
@@ -178,6 +201,7 @@ function render(language, page) {
 <link rel="canonical" href="${url}${address(language, page)}">
 <link rel="alternate" hreflang="en" href="${url}${address("en", page)}">
 <link rel="alternate" hreflang="es" href="${url}${address("es", page)}">
+<link rel="alternate" hreflang="x-default" href="${url}${address("", page)}">
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="${url}/social.png">
@@ -225,26 +249,34 @@ const slug = text =>
 fs.rmSync("dist", { recursive: true, force: true });
 fs.cpSync("public", "dist", { recursive: true });
 
-for (const language of ["en", "es"]) {
-    for (const page of pages) {
-        const folder = path.join("dist", address(language, page));
-        fs.mkdirSync(folder, { recursive: true });
-        fs.writeFileSync(path.join(folder, "index.html"), render(language, page));
-    }
+function write(language, page, html) {
+    const folder = path.join("dist", address(language, page));
+    fs.mkdirSync(folder, { recursive: true });
+    fs.writeFileSync(path.join(folder, "index.html"), html);
 }
 
-const links = pages.flatMap(page => ["en", "es"].map(language => `<url><loc>${url}${address(language, page)}</loc></url>`));
+for (const page of pages) {
+    for (const language of Object.keys(LANGUAGES)) write(language, page, render(language, page));
+
+    write("", page, render(DEFAULT_LANGUAGE, page, redirect(page)));
+}
+
+const links = pages.flatMap(page => Object.keys(LANGUAGES).map(language => `<url><loc>${url}${address(language, page)}</loc></url>`));
 fs.writeFileSync(
     "dist/sitemap.xml",
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${links.join("")}</urlset>\n`
 );
 
-// Enlaces internos que no llevan a ninguna parte
+// Enlaces internos que no llevan a ninguna parte o sin su idioma
 for (const file of fs.globSync("dist/**/*.html")) {
     for (const [, target] of fs.readFileSync(file, "utf8").matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
         const found = path.join("dist", target.endsWith("/") ? `${target}index.html` : target);
         if (!fs.existsSync(found)) {
             console.error(`${file}: ${target} no existe.`);
+            process.exitCode = 1;
+        }
+        if (pages.some(page => target === address("", page))) {
+            console.error(`${file}: ${target} no lleva el idioma.`);
             process.exitCode = 1;
         }
     }
